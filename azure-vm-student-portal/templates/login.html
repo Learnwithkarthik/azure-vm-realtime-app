@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login · SkillOps{% endblock %}
+{% block content %}
+<section class="form-section">
+    <form class="form-card" method="post">
+        <h1>Student Login</h1>
+        <p>Enter your registered account details.</p>
+        <label>Email address</label>
+        <input type="email" name="email" required autocomplete="email">
+        <label>Password</label>
+        <input type="password" name="password" required autocomplete="current-password">
+        <button class="button full" type="submit">Login</button>
+        <p class="form-link">No account? <a href="{{ url_for('register') }}">Register here</a></p>
+    </form>
+</section>
+{% endblock %}

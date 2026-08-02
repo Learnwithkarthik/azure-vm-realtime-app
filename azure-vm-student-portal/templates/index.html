@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="badge">Azure VM Deployment Demo</span>
+            <h1>Learn. Build. Deploy.</h1>
+            <p class="lead">
+                A working student portal with registration, secure login,
+                persistent data, and a live dashboard.
+            </p>
+            <div class="actions">
+                <a class="button" href="{{ url_for('register') }}">Create Account</a>
+                <a class="button secondary" href="{{ url_for('login') }}">Student Login</a>
+            </div>
+        </div>
+        <div class="server-card">
+            <div class="server-light"></div>
+            <h3>Application status</h3>
+            <p>Web server: <strong>Online</strong></p>
+            <p>Runtime: <strong>Python + Flask</strong></p>
+            <p>Database: <strong>SQLite</strong></p>
+            <p>Hosting: <strong>Azure Linux VM</strong></p>
+        </div>
+    </div>
+</section>
+
+<section class="container cards">
+    <article class="card">
+        <h3>Secure Login</h3>
+        <p>User passwords are hashed before being stored.</p>
+    </article>
+    <article class="card">
+        <h3>Persistent Data</h3>
+        <p>Registrations and activities remain available in SQLite.</p>
+    </article>
+    <article class="card">
+        <h3>Production Setup</h3>
+        <p>NGINX forwards web traffic to Gunicorn and Flask.</p>
+    </article>
+</section>
+{% endblock %}

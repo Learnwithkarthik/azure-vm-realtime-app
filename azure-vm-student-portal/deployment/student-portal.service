@@ -1,0 +1,16 @@
+[Unit]
+Description=SkillOps Student Portal Gunicorn Service
+After=network.target
+
+[Service]
+User=azureuser
+Group=www-data
+WorkingDirectory=/home/azureuser/azure-vm-student-portal
+Environment="PATH=/home/azureuser/azure-vm-student-portal/.venv/bin"
+Environment="SECRET_KEY=replace-with-a-long-random-secret"
+ExecStart=/home/azureuser/azure-vm-student-portal/.venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register · SkillOps{% endblock %}
+{% block content %}
+<section class="form-section">
+    <form class="form-card" method="post">
+        <h1>Create Account</h1>
+        <p>Register to access the student dashboard.</p>
+        <label>Full name</label>
+        <input type="text" name="full_name" required autocomplete="name">
+        <label>Email address</label>
+        <input type="email" name="email" required autocomplete="email">
+        <label>Password</label>
+        <input type="password" name="password" required minlength="6" autocomplete="new-password">
+        <button class="button full" type="submit">Register</button>
+        <p class="form-link">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+    </form>
+</section>
+{% endblock %}
